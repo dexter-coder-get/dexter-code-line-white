@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Portafolio Digital</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Variables de color y fuentes */
+        :root {
+            --color-fondo: #0a0a0a;
+            --color-primario: #0d2b2f;
+            --color-secundario: #1a2e35;
+            --color-acento: #00c896;
+            --color-texto: #e0e0e0;
+            --color-bordes: #1d3c3e;
+            --sombra-verde: 0 0 15px rgba(0, 200, 150, 0.4);
+            --fuente-principal: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Reset y estilos generales */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: var(--fuente-principal);
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(13, 43, 47, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(26, 46, 53, 0.1) 0%, transparent 20%);
+        }
+
+        section {
+            padding: 80px 5%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* Estilos de la barra de navegación */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--color-bordes);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--color-acento);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            color: var(--color-acento);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--color-texto);
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--color-acento);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            padding-top: 120px;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, var(--color-texto), var(--color-acento));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero h2 {
+            font-size: 2rem;
+            color: var(--color-acento);
+            margin-bottom: 30px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: transparent;
+            border: 2px solid var(--color-acento);
+            color: var(--color-acento);
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 30px;
+            transition: all 0.3s;
+            margin: 10px;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: var(--color-acento);
+            color: var(--color-fondo);
+            box-shadow: var(--sombra-verde);
+            transform: translateY(-3px);
+        }
+
+        .btn-primary {
+            background: var(--color-acento);
+            color: var(--color-fondo);
+        }
+
+        .btn-primary:hover {
+            background: transparent;
+            color: var(--color-acento);
+        }
+
+        /* Sección Sobre Mí */
+        .about {
+            background: var(--color-primario);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--color-acento);
+            border-radius: 2px;
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .about-img {
+            flex: 1;
+            min-width: 300px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 3px solid var(--color-bordes);
+            box-shadow: var(--sombra-verde);
+        }
+
+        .about-img img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s;
+        }
+
+        .about-img img:hover {
+            transform: scale(1.05);
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--color-acento);
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .skill {
+            background: rgba(0, 200, 150, 0.1);
+            padding: 8px 20px;
+            border-radius: 30px;
+            border: 1px solid var(--color-acento);
+            font-size: 0.9rem;
+        }
+
+        /* Sección Proyectos */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .project-card {
+            background: var(--color-secundario);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--color-bordes);
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--sombra-verde);
+            border-color: var(--color-acento);
+        }
+
+        .project-img {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .project-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .project-card:hover .project-img img {
+            transform: scale(1.1);
+        }
+
+        .project-info {
+            padding: 25px;
+        }
+
+        .project-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--color-acento);
+        }
+
+        .project-info p {
+            margin-bottom: 20px;
+            opacity: 0.8;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .tech {
+            background: rgba(0, 200, 150, 0.15);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+
+        /* Sección Contacto */
+        .contact {
+            background: var(--color-primario);
+        }
+
+        .contact-container {
+            display: flex;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .contact-info {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--color-acento);
+        }
+
+        .contact-details {
+            margin-bottom: 30px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .contact-item i {
+            font-size: 1.2rem;
+            color: var(--color-acento);
+            margin-right: 15px;
+            width: 30px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .social-links a {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--color-secundario);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-texto);
+            font-size: 1.3rem;
+            border: 1px solid var(--color-bordes);
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--color-acento);
+            color: var(--color-fondo);
+            transform: translateY(-5px);
+            box-shadow: var(--sombra-verde);
+        }
+
+        .contact-form {
+            flex: 1;
+            min-width: 300px;
+            background: var(--color-secundario);
+            padding: 30px;
+            border-radius: 10px;
+            border: 1px solid var(--color-bordes);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(10, 10, 10, 0.3);
+            border: 1px solid var(--color-bordes);
+            border-radius: 5px;
+            color: var(--color-texto);
+            font-family: var(--fuente-principal);
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid var(--color-bordes);
+            background: rgba(10, 10, 10, 0.8);
+        }
+
+        /* Animaciones */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 1s ease forwards;
+        }
+
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+
+        /* Media Queries */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero h2 {
+                font-size: 1.5rem;
+            }
+            
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Barra de Navegación -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <i class="fas fa-code"></i> DevPortafolio
+            </a>
+            <div class="nav-links">
+                <a href="#inicio">Inicio</a>
+                <a href="#sobre-mi">Sobre Mí</a>
+                <a href="#proyectos">Proyectos</a>
+                <a href="#contacto">Contacto</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sección Hero -->
+    <section id="inicio" class="hero">
+        <div class="hero-content fade-in">
+            <h1>Hola, soy Kevin</h1>
+            <h2>Desarrollador Full Stack & Diseñador UI/UX</h2>
+            <p>Creo experiencias digitales impactantes con código limpio y diseños innovadores. Especializado en soluciones web modernas con enfoque en rendimiento y experiencia de usuario.</p>
+            <div>
+                <a href="#proyectos" class="btn btn-primary">Ver Proyectos</a>
+                <a href="#contacto" class="btn">Contactar</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Sobre Mí -->
+    <section id="sobre-mi" class="about">
+        <h2 class="section-title fade-in">Sobre Mí</h2>
+        <div class="about-content">
+            <div class="about-img fade-in delay-1">
+                <img src="img/yo.png" alt="Mi foto de perfil">
+            </div>
+            <div class="about-text fade-in delay-2">
+                <h3>Desarrollador apasionado con 2+ años de experiencia</h3>
+                <p>Soy un desarrollador full stack especializado en JavaScript moderno, React y Node.js. Mi enfoque combina diseño atractivo con funcionalidad robusta para crear aplicaciones web escalables y eficientes.</p>
+                <p>...</p>
+                
+                <h3 style="margin-top: 30px;">Habilidades Técnicas</h3>
+                <div class="skills">
+                    <span class="skill">JavaScript ES6+</span>
+                    <span class="skill">React.js</span>
+                    <span class="skill">Node.js</span>
+                    <span class="skill">Express</span>
+                    <span class="skill">Mysqli</span>
+                    <span class="skill">CSS3/SASS</span>
+                    <span class="skill">HTML5</span>
+                    <span class="skill">Git/GitHub</span>
+                    <span class="skill">UI/UX Design</span>
+                    <span class="skill">Responsive Design</span>
+                    <span class="skill">Webpack</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Proyectos -->
+    <section id="proyectos">
+        <h2 class="section-title fade-in">Mis Proyectos</h2>
+        <div class="projects-grid">
+            <!-- Proyecto 1 -->
+            <div class="project-card fade-in delay-1">
+                <div class="project-img">
+                    <img src="PortafolioDigital/img/LogoE-commerce.png" alt="Proyecto E-commerce">
+                </div>
+                <div class="project-info">
+                    <h3>Plataforma E-commerce</h3>
+                    <p>Tienda online completa con carrito de compras, sistema de pago y panel de administración. Construida con MERN Stack.</p>
+                    <div class="project-tech">
+                        <span class="tech">React</span>
+                        <span class="tech">Node.js</span>
+                        <span class="tech">MongoDB</span>
+                        <span class="tech">Stripe API</span>
+                    </div>
+                    <a href="#" class="btn">Ver Detalles</a>
+                </div>
+            </div>
+
+            <!-- Proyecto 2 -->
+            <div class="project-card fade-in delay-2">
+                <div class="project-img">
+                    <img src="https://via.placeholder.com/600x400/1a2e35/00c896?text=Task+Manager" alt="Gestor de Tareas">
+                </div>
+                <div class="project-info">
+                    <h3>Sistema de Gestión de Tareas</h3>
+                    <p>Aplicación de productividad con autenticación de usuarios, calendario integrado y notificaciones en tiempo real.</p>
+                    <div class="project-tech">
+                        <span class="tech">Vue.js</span>
+                        <span class="tech">Firebase</span>
+                        <span class="tech">SASS</span>
+                        <span class="tech">WebSockets</span>
+                    </div>
+                    <a href="#" class="btn">Ver Detalles</a>
+                </div>
+            </div>
+
+            <!-- Proyecto 3 -->
+            <div class="project-card fade-in delay-3">
+                <div class="project-img">
+                    <img src="https://via.placeholder.com/600x400/1a2e35/00c896?text=Weather+App" alt="App del Clima">
+                </div>
+                <div class="project-info">
+                    <h3>Aplicación Meteorológica</h3>
+                    <p>App web responsive que muestra pronósticos del tiempo en tiempo real usando geolocalización y APIs meteorológicas.</p>
+                    <div class="project-tech">
+                        <span class="tech">JavaScript</span>
+                        <span class="tech">Weather API</span>
+                        <span class="tech">CSS Grid</span>
+                        <span class="tech">Geolocation API</span>
+                    </div>
+                    <a href="#" class="btn">Ver Detalles</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Contacto -->
+    <section id="contacto" class="contact">
+        <h2 class="section-title fade-in">Contacto</h2>
+        <div class="contact-container">
+            <div class="contact-info fade-in delay-1">
+                <h3>¡Hablemos!</h3>
+                <p>¿Tienes un proyecto en mente? Contáctame para discutir cómo puedo ayudarte a hacerlo realidad.</p>
+                
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>keviinydjperez@gmail.com</span>
+                        
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>+52 55-73-65-83-84</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Mexico, D.F</span>
+                    </div>
+                </div>
+
+                <h3>Sígueme</h3>
+                <div class="social-links">
+                    <a href="https://www.facebook.com/share/1P3JpkBEfY/"><i class="fab fab fa-facebook"></i></a>
+                    <a href="https://www.instagram.com/kevinde7374?utm_source=qr&igsh=MW5qaThjcTZpcGMxcg=="><i class="fab fab fa-instagram"></i></a>
+                    <a href="https://x.com/ODK_Kevin?t=2yTzA7igD_r8mFn_Wb0lCg&s=08"><i class="fab fa-twitter"></i></a>
+                    <a href="https://t.me/KevindevTech"><i class="fab fab fa-telegram"></i></a>
+                </div>
+            </div>
+
+            <div class="contact-form fade-in delay-2">
+                <form id="form-contacto">
+                    <div class="form-group">
+                        <label for="nombre">Nombre</label>
+                        <input type="text" id="nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="asunto">Asunto</label>
+                        <input type="text" id="asunto" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="mensaje">Mensaje</label>
+                        <textarea id="mensaje" required></textarea>
+                    </div>
